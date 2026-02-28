@@ -1,5 +1,6 @@
 package dev.hrushikesh.product_catalog_service_v2.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
@@ -22,8 +23,12 @@ public class Category extends BaseModel {
     @OneToMany(mappedBy = "category", fetch = FetchType.LAZY)
     // mappedBy tells Hibernate: “I am NOT the owner — Product owns the relation”
     @Fetch(FetchMode.SELECT)
-    @BatchSize(size = 20) //
-    // We are going to decide batch size based on data analysis
+    @JsonBackReference
+    /*
+    whenever somebody fetches a product,
+    don't recursively add category products back
+     */
+    @BatchSize(size = 20) // We are going to decide batch size based on data analysis
     private List<Product> products;
 }
 
@@ -58,4 +63,9 @@ Product : Category
       i.e. 100K/1500 = ~67 queries
 
      Try batch size with join
+ */
+
+/*
+when you fetch an object from db, all list types are fetched lazily by default,
+so they are not fetched until you call the getter method of that list.
  */

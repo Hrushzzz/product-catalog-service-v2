@@ -1,5 +1,6 @@
 package dev.hrushikesh.product_catalog_service_v2.models;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import dev.hrushikesh.product_catalog_service_v2.dtos.CategoryDTO;
 import dev.hrushikesh.product_catalog_service_v2.dtos.FakestoreProductDTO;
 import dev.hrushikesh.product_catalog_service_v2.dtos.ProductDTO;
@@ -22,7 +23,21 @@ public class Product extends BaseModel {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name="category_id")
+    @JsonManagedReference
     private Category category;
+    /*
+    product :
+    {
+        "category " : {
+                "products" :
+                        {
+                               "category" :
+
+     */
+
+    /*
+    JsonManagedReference and JsonBackReference
+     */
 
     public ProductDTO convertToProductDTO(Product product) {
         ProductDTO productDTO = new ProductDTO();

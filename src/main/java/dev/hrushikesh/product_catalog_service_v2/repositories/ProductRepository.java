@@ -2,6 +2,8 @@ package dev.hrushikesh.product_catalog_service_v2.repositories;
 
 import dev.hrushikesh.product_catalog_service_v2.models.Product;
 import org.antlr.v4.runtime.misc.NotNull;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -32,4 +34,12 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     /*
     SELECT description FROM products WHERE id = {x};
      */
+
+    Page<Product> findByName(String name, Pageable pageable);
+    /*
+    Pageable is an interface which has methods like getPageNo and
+            getPageSize which can be used,
+
+            PageRequest is one of Pageable implementations
+    */
 }
