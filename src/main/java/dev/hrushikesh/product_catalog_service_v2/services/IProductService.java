@@ -9,4 +9,5 @@ public interface IProductService {
     List<Product> getAllProducts();
     Product createProduct(Product input);
     Product updateProduct(Product nput, Long productId);
+    Product getProductBasedOnUserScope(Long productId, Long userId);
 }

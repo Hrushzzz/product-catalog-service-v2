@@ -80,6 +80,13 @@ public class ProductController {
         return null;
     }
 
+    @GetMapping("/products/{productId}/{userId}")
+    public ProductDTO getProductDetailsBasedOnUserRole(@PathVariable Long productId, @PathVariable Long userId) {
+        System.out.println("Call reaching this api");
+        Product product = productService.getProductBasedOnUserScope(productId, userId);
+        return null;
+    }
+
      /*
     Test in isolation
     a() {
